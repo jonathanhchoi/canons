@@ -107,9 +107,8 @@ table.data td a:hover { text-decoration: underline; }
 .badge.ei-E { color: #2d5e2d; }
 .badge.ei-I { color: #6d6d6d; }
 .badge.use-A { color: #2d5e2d; border-style: dotted; }
-.badge.use-C, .badge.use-O, .badge.use-N { color: #8a5a00; }
-.badge.use-R { color: #a12a2a; }
-.badge.use-U { color: var(--muted); }
+.badge.use-N, .badge.use-B { color: #8a5a00; }
+.badge.use-U, .badge.use-X { color: var(--muted); }
 
 .canon-title { font-size: 1.6rem; max-width: 56rem; }
 .meta-line { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; color: var(--muted); font-size: .9rem; }
@@ -133,7 +132,7 @@ table.data td a:hover { text-decoration: underline; }
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 2rem; }
 .hbars { list-style: none; padding: 0; margin: 0; font-size: .9rem; }
 .hbars li { display: grid; grid-template-columns: minmax(8rem, 13rem) 1fr auto; gap: .6rem; align-items: center; padding: .22rem 0; }
-.hbars .hl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hbars .hl { line-height: 1.35; overflow-wrap: anywhere; }
 .hbars .hb { background: #eef1f5; height: .7rem; border-radius: 3px; overflow: hidden; }
 .hbars .hb span { display: block; height: 100%; background: var(--bar); }
 .hbars .hn { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
