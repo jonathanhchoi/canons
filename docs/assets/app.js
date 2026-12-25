@@ -632,7 +632,7 @@ async function aboutPage(view) {
 
   <h2>How the canons were found</h2>
   <p>We started from the Supreme Court opinions on CourtListener and, for decisions after April 17, 2024, on the Court's website. A language model found the paragraphs containing any statutory interpretation (${fmt(23035)} cases). A second model identified the canons in those paragraphs, explicit and implicit, and the results went through several rounds of automated review. We then grouped like uses into canons, with human review along the way. The article's Methods section and Appendix describe each step.</p>
-  <p>The results are good but not perfect. Measured against thirty-six canons that research assistants had coded by hand in the October Terms from 2005 to 2014, the models missed 14.8% of canon uses, and 4.5% of what they found was wrong. The hand coding missed 28.4%, and 7.3% of what it found was wrong. In a sample of cases from 1791 to 1940, the models missed 6.3%, and 4.1% of what they found was wrong.</p>
+  <p>The results are good but not perfect. The article explains how we tested them and reports the error rates.</p>
 
   <h2>How to read the numbers</h2>
   <ul>
