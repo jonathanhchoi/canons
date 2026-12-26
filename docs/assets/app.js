@@ -578,7 +578,7 @@ async function downloadsPage(view) {
   </ul>
 
   <h2>What is not here</h2>
-  <p>The article also relies on the canons in 12,611 briefs, the word counts behind its rates, and our code and prompts. ${CONFIG.doi ? `Those are in the archived release: <a href="https://doi.org/${esc(CONFIG.doi)}">doi:${esc(CONFIG.doi)}</a>.` : 'Those will be in the archived release that accompanies the article.'}</p>
+  <p>The article also relies on the canons in 12,610 briefs, the word counts behind its rates, and our code and prompts. ${CONFIG.doi ? `Those are in the archived release: <a href="https://doi.org/${esc(CONFIG.doi)}">doi:${esc(CONFIG.doi)}</a>.` : 'Those will be in the archived release that accompanies the article.'}</p>
 
   <h2>Using and citing the data</h2>
   <p>Please cite ${paperRef()}. License: ${CONFIG.license ? esc(CONFIG.license) : '<em>to be announced with the public release</em>'}. The opinions themselves are in the public domain. Their text comes from <a href="https://www.courtlistener.com/">CourtListener</a> (Free Law Project) and, for decisions after April 17, 2024, from the <a href="https://www.supremecourt.gov/opinions/opinions.aspx">Supreme Court's website</a>. Some opinions' authors were checked against or taken from the <a href="https://scdb.psu.edu">Supreme Court Database</a>.</p>
