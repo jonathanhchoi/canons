@@ -34,7 +34,7 @@ CN0036,"When Congress uses a statutory term against a backdrop of a settled judi
 CN0053,"Statutory provisions should be interpreted, where possible, in harmony so that each can operate without negating the other.",language,357,340,343,194,163,1799,1799,2026,1
 CN0042,Statutory interpretation begins with the text of the statute.,meta-canon,350,342,342,313,37,1808,1814,2026,0
 CN0121,"Where a statute (or similar enacted legal text) expressly limits its scope, interpreters should apply it only within those stated limits and not extend it to subjects outside the text’s defined coverage.",meta-canon,343,338,338,153,190,1794,1813,2026,0
-CN0020,Statutes are presumed not to apply retroactively.,substantive,316,286,289,231,85,1798,1798,2026,1
+CN0020,Statutes are presumed not to apply retroactively.,substantive,316,286,290,231,85,1798,1798,2026,1
 CN0057,Courts should construe exceptions to a general statutory requirement narrowly.,substantive,313,299,300,186,127,1806,1806,2025,1
 CN0653,Courts may not rewrite statutes based on judges' views about wise policy.,meta-canon,308,304,306,296,12,1796,1796,2026,0
 CN0054,Longstanding interpretations and applications of a statute are strong evidence of its meaning.,meta-canon,287,281,282,124,163,1816,1816,2026,0
@@ -73,7 +73,7 @@ CN0107,A longstanding judicial interpretation of a statutory scheme that Congres
 CN0242,"Statutory terms are ordinarily given their common, everyday meaning, read in context, unless the statute indicates a technical or specialized usage.",language,158,155,156,107,51,1829,1829,2026,1
 CN0392,Legislative (including drafting) history is of limited interpretive value and should be used with caution.,meta-canon,157,149,151,120,37,1889,1889,2026,0
 CN0115,"A long-continued administrative construction of a statute, followed by Congress’s repeated reenactment of the relevant language without change, is strong evidence of (and may control) the statute’s meaning.",meta-canon,155,145,148,119,36,1871,1871,2025,0
-CN1002,Statutory language is interpreted according to its ordinary meaning at the time of enactment.,language,151,137,141,78,73,1854,1854,2026,1
+CN1002,Statutory language is interpreted according to its ordinary meaning at the time of enactment.,language,151,137,142,78,73,1854,1854,2026,1
 CN0013,"Courts should interpret broad, unqualified terms according to their ordinary scope and should not imply limitations.",language,149,147,147,88,61,1807,1807,2026,1
 CN0697,Judicial review (and related access to court) is presumed available; a statute will not be read to preclude or cut off judicial review unless there is a persuasive indication that Congress intended that result.,substantive,147,124,128,130,17,1861,1861,2026,1
 CN0936,Courts presume Congress legislates with awareness of existing law and relevant judicial decisions.,meta-canon,135,135,135,102,33,1809,1809,2026,0
@@ -167,7 +167,7 @@ CN0197,Limitations periods are presumed not to bind the sovereign absent clear l
 CN0218,Courts should not infer statutory intent from silence in the legislative history.,meta-canon,28,28,28,19,9,1947,1947,2018,0
 CN0114,"Courts should apply Chevron (binding) deference to an agency's interpretation only when Congress has delegated to the agency authority to act with the force of law (e.g., through rulemaking or adjudication).",meta-canon,28,25,25,27,1,1898,1898,2024,0
 CN0104,"When a legal text grants authority to do a greater act, it ordinarily encompasses authority to do lesser included acts.",language,28,28,28,22,6,1841,1841,2025,1
-CN0253,"A generally applicable default rule (such as Rule 54(d)(1)’s presumption of costs) remains operative unless another provision affirmatively “provides otherwise”—i.e., clearly supplies a contrary directive displacing the default.",language,27,25,26,19,8,1877,1877,2020,1
+CN0253,"A generally applicable default rule (such as Rule 54(d)(1)’s presumption of costs) remains operative unless another provision affirmatively “provides otherwise”—i.e., clearly supplies a contrary directive displacing the default.",language,27,25,27,19,8,1877,1877,2020,1
 CN0268,"Courts generally apply the law in effect at the time they decide a case (including statutes enacted during litigation), unless doing so would cause “manifest injustice” or Congress has indicated (expressly or by clear implication) that the new law should not apply to pending cases.",substantive,27,26,26,21,6,1830,1830,2004,1
 CN0664,"A statute will not be construed to surrender or contract away a sovereign power (such as the power to tax) unless the surrender is stated in clear, unmistakable terms; ambiguities about such a surrender are resolved in favor of the sovereign.",substantive,27,23,25,26,1,1854,1854,1985,1
 CN0425,Statutory language conferring decisionmaking “judgment” or discretion on an official does not authorize disregard of the statute’s text; it directs the official to exercise discretion only within the statute’s defined limits.,substantive,27,27,27,18,9,1889,1889,2020,1

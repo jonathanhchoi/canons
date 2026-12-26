@@ -1,6 +1,6 @@
 """Build the data files for the Canons and the Court website.
 
-Reads the dataset behind the article (freeze v3, December 2026: decisions through December 2026), the coding of how
+Reads the dataset behind the article (freeze v4, 25 December 2026: decisions through December 2026), the coding of how
 each opinion treated each canon, and the passage around each quotation. Writes:
   docs/data/meta.json            totals, decade denominators, field codes, corrections summary
   docs/data/canons.json          one row per canon
@@ -25,7 +25,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--project", default=r"G:\My Drive\Colab Notebooks\nina_project_code")
 args = ap.parse_args()
 OUTS = os.path.join(args.project, "outputs")
-FREEZE = os.path.join(OUTS, "2026-12-22_dataset_freeze_v3")
+FREEZE = os.path.join(OUTS, "2026-12-25_dataset_freeze_v4")
 EXT = os.path.join(OUTS, "2026-12-21_extension_2024_2026")                       # opinions after April 17, 2024
 RELEASE = os.path.join(OUTS, "2026-12-24_public_release", "source")              # treatment codes; checked opinion links
 EVIDENCE = os.path.join(OUTS, "2026-10-09_round4_v002", "data", "source_evidence.jsonl.gz")
@@ -41,9 +41,9 @@ def log(*a):
 
 
 # ---------------------------------------------------------------- observations
-obs = pd.read_csv(os.path.join(FREEZE, "data", "observations_v3.csv.gz"), dtype={"unique_id": str}, low_memory=False)
-t4 = json.load(open(os.path.join(FREEZE, "data", "table4_v3.json"), encoding="utf8"))
-exc = pd.read_csv(os.path.join(FREEZE, "data", "excluded_observations.csv"), dtype={"unique_id": str})
+obs = pd.read_csv(os.path.join(FREEZE, "variants", "main", "observations_corrected.csv.gz"), dtype={"unique_id": str}, low_memory=False)
+t4 = json.load(open(os.path.join(FREEZE, "variants", "main", "table4_corrected.json"), encoding="utf8"))
+exc = pd.read_csv(os.path.join(FREEZE, "variants", "main", "excluded_observations.csv"), dtype={"unique_id": str})
 OPTYPE_CODES = {"010combined": "M", "020lead": "L", "025plurality": "L", "015unamimous": "L", "030concurrence": "C",
                 "035concurrenceinpart": "P", "040dissent": "D", "050statement": "S", "070rehearing": "H"}
 
@@ -90,7 +90,7 @@ def label_source(x):
     """How the opinion's type and author were assigned, in the reader's terms."""
     x = str(x)
     for start, text in [("CourtListener", "CourtListener"), ("supremecourt.gov", "Supreme Court website"),
-                        ("2020-24 split: text split", "opinion caption"), ("author from opinion caption", "opinion caption"),
+                        ("2020-24 split: text split", "opinion caption"), ("author from opinion caption", "opinion caption"), ("caption over the quoted passage", "opinion caption"),
                         ("2020-24 split: SCDB", "Supreme Court Database"), ("author from SCDB", "Supreme Court Database"), ("per curiam (SCDB)", "Supreme Court Database"),
                         ("2020-24 split: hand-checked", "hand check"), ("author hand-checked", "hand check"),
                         ("author from CourtListener", "CourtListener"), ("per curiam (CourtListener", "CourtListener"),
