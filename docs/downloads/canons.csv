@@ -21,7 +21,7 @@ CN0669,"If statutory text is amenable to more than one plausible interpretation,
 CN0046,"Following statutory stare decisis, courts generally should adhere to prior judicial interpretations of a statute.",substantive,584,569,575,383,201,1801,1801,2026,1
 CN0064,"When a specific statutory provision conflicts with a more general provision, the specific provision controls.",language,560,533,535,295,265,1794,1794,2026,1
 CN0040,"When Congress amends statutory language, the change in text is generally taken to reflect an intent to change the law’s meaning.",language,542,526,530,216,326,1805,1805,2026,1
-CN0127,Statutes in derogation of the common law are strictly construed; courts do not read a statute to abrogate or displace established common-law rules or rights absent a clear indication.,substantive,434,409,411,318,116,1793,1793,2026,1
+CN0127,Statutes in derogation of the common law are strictly construed; courts do not read a statute to abrogate or displace established common-law rules or rights absent a clear indication.,substantive,433,408,410,317,116,1793,1793,2026,1
 CN0749,Identical words or phrases used in the same statute are generally presumed to carry the same meaning.,language,417,393,399,283,134,1800,1804,2026,1
 CN0078,"In areas of traditional state police powers, a federal statute should not be read to preempt state law unless Congress has made that intent clear and manifest.",substantive,407,337,355,348,59,1821,1821,2026,1
 CN0264,"When a statute uses a familiar legal expression, it is presumed to carry its familiar legal meaning.",language,404,391,395,270,134,1798,1798,2026,1
@@ -43,8 +43,8 @@ CN0060,Legislative history should not control over enacted text.,meta-canon,287,
 CN0263,A statute applies only when its textually specified conditions or triggers are satisfied.,meta-canon,283,277,278,147,136,1800,1818,2026,0
 CN0472,"When a statute expressly enumerates specific exemptions or exceptions, courts generally should not create additional implied exceptions beyond those Congress provided.",language,279,273,273,105,174,1799,1799,2026,1
 CN0150,When Congress uses the same words in closely related statutes courts generally presume the words have the same meaning in both statutes.,language,263,256,258,136,127,1805,1817,2026,1
-CN0432,Courts generally should not rely on post-enactment legislative history to discern the enacting legislature's understanding.,meta-canon,249,230,232,221,28,1800,1812,2026,0
 CN0051,"When a statute uses ""shall,"" it ordinarily imposes a mandatory duty, and when it uses ""may,"" it ordinarily confers discretion.",language,248,245,245,150,98,1816,1816,2026,1
+CN0432,Courts generally should not rely on post-enactment legislative history to discern the enacting legislature's understanding.,meta-canon,247,229,231,219,28,1800,1812,2026,0
 CN0108,"When interpreting a state statute, a federal court is bound by the state courts’ authoritative construction of that statute (especially the state’s highest court).",substantive,243,240,241,166,77,1808,1808,2019,1
 CN0189,"The noscitur a sociis canon states that a word is known by the company it keeps, meaning that the meaning of a word should be determined by considering the surrounding words and context.",language,240,235,237,125,115,1806,1806,2026,1
 CN0256,"When two plausible statutory interpretations would be constitutional and unconstitutional respectively, courts should adopt the constitutional interpretation.",substantive,237,227,227,154,83,1800,1800,2026,1
@@ -173,12 +173,12 @@ CN0664,"A statute will not be construed to surrender or contract away a sovereig
 CN0425,Statutory language conferring decisionmaking “judgment” or discretion on an official does not authorize disregard of the statute’s text; it directs the official to exercise discretion only within the statute’s defined limits.,substantive,27,27,27,18,9,1889,1889,2020,1
 CN0133,A statute should not be read to incorporate external rules or provisions unless the statute’s text indicates that such incorporation occurs.,meta-canon,26,26,26,17,9,1844,1844,2025,0
 CN0076,"Courts should not interpret statutes in a way that leads to manifest injustice, in the absence of a clear indication to that effect.",substantive,26,25,25,20,6,1804,1804,1990,1
-CN0722,The State is not liable for interest on debts unless there is an express statutory provision or contract that obligates the State to pay such interest.,substantive,25,25,25,23,2,1876,1876,1993,1
 CN0220,"Although courts should avoid constructions that render statutory language superfluous, a statute is not rendered superfluous merely because it overlaps in some applications with other statutes.",language,25,25,25,13,12,1853,1931,2026,1
 CN0261,"When a treaty and a federal statute conflict, the later-in-time enactment controls in domestic law.",substantive,25,23,23,23,2,1871,1871,2019,1
 CN0750,"When precedent directs that a statute be liberally construed, courts should give its terms a broad reading consistent with text, context, history, and purposes.",meta-canon,25,23,23,20,5,1833,1833,2007,0
 CN0086,"Absent a clear statutory or contractual provision to the contrary, courts presume each litigant bears its own attorneys’ fees (the American Rule).",substantive,24,23,23,23,1,1970,1970,2025,1
 CN0236,A statute’s structure—especially a comprehensive statutory scheme—may be used to infer legislative intent and to determine whether the Legislature meant the statutory scheme to be exclusive (precluding alternative doctrines or defenses not provided for in the scheme).,language,24,21,22,15,9,1815,1882,2015,1
+CN0722,The State is not liable for interest on debts unless there is an express statutory provision or contract that obligates the State to pay such interest.,substantive,24,24,24,22,2,1876,1876,1993,1
 CN0629,Courts generally should reject a proposed reading that would give statutory words a highly counterintuitive or unorthodox meaning.,language,24,24,24,12,12,1808,1813,2012,1
 CN0136,"When Congress includes a construction clause directing that statutory provisions be construed broadly (or narrowly), courts should apply that direction within the statute’s and Constitution’s limits.",meta-canon,24,24,24,11,13,1853,1878,2025,0
 CN0806,"Legislative history cannot be used to cure, supplement, or override deficiencies in the enacted statutory text.",meta-canon,23,23,23,18,5,1946,1946,2025,0

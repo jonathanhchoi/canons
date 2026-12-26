@@ -22,7 +22,7 @@ The site shows the dataset analyzed in the article: Supreme Court decisions thro
 
 | Folder | What it supplies |
 |---|---|
-| `2026-12-25_dataset_freeze_v4` | The observations, the removed rows and why each was removed, and the Table 4 totals. |
+| `2026-12-26_dataset_freeze_v5` | The observations, the removed rows and why each was removed, and the Table 4 totals. |
 | `2026-12-21_extension_2024_2026` | The text of the opinions after April 17, 2024, from the Supreme Court's website. |
 | `2026-10-09_round4_v002` | The passage around each quotation, for earlier opinions. |
 | `2026-12-24_public_release` | How each opinion treated each canon, and the checked links to the Court's PDFs (`code/check_opinion_links.py`). |
@@ -38,8 +38,6 @@ Only a window of about 1,800 characters around each quotation is shipped. The fu
 
 Then open http://localhost:8765. To publish an update, commit and push; GitHub Pages redeploys automatically.
 
-## Moving it to its permanent address
+## Address
 
-The site will become a section of Jonathan's personal site.
-- Renaming this repository (for example, to `canons`) moves the site to `https://jonathanhchoi.github.io/canons/`. All paths are relative, so nothing else changes. Note that GitHub does not redirect the old Pages address.
-- If jonathanhchoi.com is set as the custom domain of the `jonathanhchoi.github.io` repository (it is currently a registrar redirect), every project site, including this one, appears under `https://jonathanhchoi.com/<repo>/`.
+The site is at `https://jonathanhchoi.com/canons/`. The domain points to the `jonathanhchoi.github.io` repository, and GitHub serves every other project repository under it by name, so renaming this repository would move the site. All paths inside the site are relative.

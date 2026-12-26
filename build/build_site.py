@@ -1,6 +1,6 @@
 """Build the data files for the Canons and the Court website.
 
-Reads the dataset behind the article (freeze v4, 25 December 2026: decisions through December 2026), the coding of how
+Reads the dataset behind the article (freeze v5, 26 December 2026: decisions through December 2026), the coding of how
 each opinion treated each canon, and the passage around each quotation. Writes:
   docs/data/meta.json            totals, decade denominators, field codes, corrections summary
   docs/data/canons.json          one row per canon
@@ -25,7 +25,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--project", default=r"G:\My Drive\Colab Notebooks\nina_project_code")
 args = ap.parse_args()
 OUTS = os.path.join(args.project, "outputs")
-FREEZE = os.path.join(OUTS, "2026-12-25_dataset_freeze_v4")
+FREEZE = os.path.join(OUTS, "2026-12-26_dataset_freeze_v5")
 EXT = os.path.join(OUTS, "2026-12-21_extension_2024_2026")                       # opinions after April 17, 2024
 RELEASE = os.path.join(OUTS, "2026-12-24_public_release", "source")              # treatment codes; checked opinion links
 EVIDENCE = os.path.join(OUTS, "2026-10-09_round4_v002", "data", "source_evidence.jsonl.gz")
@@ -90,7 +90,7 @@ def label_source(x):
     """How the opinion's type and author were assigned, in the reader's terms."""
     x = str(x)
     for start, text in [("CourtListener", "CourtListener"), ("supremecourt.gov", "Supreme Court website"),
-                        ("2020-24 split: text split", "opinion caption"), ("author from opinion caption", "opinion caption"), ("caption over the quoted passage", "opinion caption"),
+                        ("2020-24 split: text split", "opinion caption"), ("author from opinion caption", "opinion caption"), ("caption over the quoted passage", "opinion caption"), ("kind of opinion from the printed caption", "opinion caption"),
                         ("2020-24 split: SCDB", "Supreme Court Database"), ("author from SCDB", "Supreme Court Database"), ("per curiam (SCDB)", "Supreme Court Database"),
                         ("2020-24 split: hand-checked", "hand check"), ("author hand-checked", "hand check"),
                         ("author from CourtListener", "CourtListener"), ("per curiam (CourtListener", "CourtListener"),
