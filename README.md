@@ -4,15 +4,19 @@ A static website for exploring the canon dataset behind Jonathan H. Choi & Nina 
 
 **Status:** preview. The site carries a `noindex` tag and isn't linked from anywhere public. Before the public launch:
 - remove the `<meta name="robots" ...>` line in `docs/index.html`;
-- remove the preview banner;
-- fill in `CONFIG` (paper link, DOI, license) at the top of `docs/assets/app.js`.
+- remove the preview line: the `<p id="preview">` in `docs/index.html` and the code that fills it in `docs/assets/app.js`;
+- fill in the paper link in `CONFIG`, at the top of `docs/assets/app.js`;
+- update the license and archived release (DOI) under `data.page` in `docs/assets/copy.js`.
 
 ## Layout
 
 | Path | What it is |
 |---|---|
 | `build/build_site.py` | Writes everything under `docs/data/` and `docs/downloads/` from the article's dataset. |
-| `docs/index.html`, `docs/assets/` | The site (hand-written). |
+| `docs/index.html` | The page shell (hand-written, like the three files below). |
+| `docs/assets/copy.js` | Every word on the site that is not data. Edit the text here; `{placeholders}` are filled in from `meta.json`. |
+| `docs/assets/app.js` | Pages, search and charts. |
+| `docs/assets/style.css` | The design. |
 | `docs/data/` | Generated JSON:<br>• `meta.json`, `canons.json`, `cases.json`, `justices.json`;<br>• `canon/CNxxxx.json`, the observations per canon;<br>• `case/NNN.json`, the observations per case;<br>• `detail/NNN.json`, the passage around each quotation, loaded on click. |
 | `docs/downloads/` | Generated `canons.csv`, `observations.csv` and `canons.sqlite`. |
 
@@ -28,6 +32,12 @@ The site shows the dataset analyzed in the article: Supreme Court decisions thro
 | `2026-12-24_public_release` | How each opinion treated each canon, and the checked links to the Court's PDFs (`code/check_opinion_links.py`). |
 
 Only a window of about 1,800 characters around each quotation is shipped. The full opinion is a link to CourtListener or, for decisions after April 17, 2024, to the Court's website.
+
+## Design
+
+- The Court's words are set in Century Schoolbook, the typeface the Court uses for its opinions. Our words are set in Libre Franklin.
+- Yellow marks what to look at: the words that reflect a canon, a search match, the current page or setting. It is the only color.
+- Headings, dates and authors hang in the left margin, the text runs in one column, and statistics sit on the right. On tablets and phones the statistics fold away.
 
 ## Rebuild and preview
 

@@ -4,16 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><!-- preview: remove at public launch -->
-<title>Canons and the Court: Database</title>
-<meta name="description" content="A searchable database of the canons of statutory interpretation used in U.S. Supreme Court opinions, from the Court's first decisions through 2026.">
+<title>Canons and the Court</title>
+<meta name="description" content="Canons of statutory interpretation in U.S. Supreme Court opinions, from the Court's first decisions through 2026, with quoted passages and data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..800&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <a class="skip" href="#app">Skip to content</a>
-<div class="proto-banner" role="note">Preview for the authors and editors. Data version: <span id="ver">…</span></div>
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="#/">Canons <span>and the</span> Court</a>
+<header class="site wrap">
+  <p class="preview" id="preview" role="note"></p>
+  <div class="mast">
+    <a class="brand" href="#/">Canons and the Court</a>
     <nav id="nav" aria-label="Main">
       <a href="#/canons" data-sec="canon">Canons</a>
       <a href="#/cases" data-sec="case">Cases</a>
@@ -24,7 +27,8 @@
   </div>
 </header>
 <main id="app" class="wrap" tabindex="-1"></main>
-<footer class="site"><div class="wrap" id="footer"></div></footer>
+<footer class="site wrap" id="footer"></footer>
+<script src="assets/copy.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
