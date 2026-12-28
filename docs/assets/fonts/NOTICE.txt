@@ -1,0 +1,9 @@
+TeX Gyre Schola, version 2.005 (regular and italic)
+
+Copyright 2006, 2009 for TeX Gyre extensions by B. Jackowski and J.M. Nowacki
+(on behalf of TeX users groups). Released under the GUST Font License:
+http://tug.org/fonts/licenses/GUST-FONT-LICENSE.txt
+
+These are two unmodified files from the TeX Gyre collection. The complete
+collection, with its documentation, is at https://ctan.org/pkg/tex-gyre.
+The license of this repository's own code and data does not apply to them.

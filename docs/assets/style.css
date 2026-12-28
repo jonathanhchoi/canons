@@ -4,6 +4,10 @@
    the words you searched for, the page you are on.
    One layout: headings and references hang in a left margin beside a single reading column,
    like the side-notes in a statute book. */
+
+/* TeX Gyre Schola is a free Century Schoolbook; see fonts/NOTICE.txt. Shipping it gives every device the same letters. */
+@font-face { font-family: "Schola Web"; src: url("fonts/texgyreschola-regular.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Schola Web"; src: url("fonts/texgyreschola-italic.otf") format("opentype"); font-weight: 400; font-style: italic; font-display: swap; }
 :root {
   --ink: #171717;
   --soft: #595959;

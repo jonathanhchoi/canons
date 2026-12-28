@@ -35,7 +35,7 @@ Only a window of about 1,800 characters around each quotation is shipped. The fu
 
 ## Design
 
-- The Court's words are set in Century Schoolbook, the typeface the Court uses for its opinions. Our words are set in Libre Franklin.
+- The Court's words are set in TeX Gyre Schola, a free version of Century Schoolbook, the typeface the Court uses for its opinions (files and license notice in `docs/assets/fonts/`). Our words are set in Libre Franklin.
 - Yellow marks what to look at: the words that reflect a canon, a search match, the current page or setting. It is the only color.
 - Headings, dates and authors hang in the left margin, the text runs in one column, and statistics sit on the right. On tablets and phones the statistics fold away.
 
