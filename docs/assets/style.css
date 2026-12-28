@@ -104,6 +104,7 @@ th[aria-sort=ascending] button::after { content: " ↑"; }
 .index td:first-child, .index th:first-child { width: calc(var(--margin) + var(--gap)); padding-right: var(--gap); }
 .index td.lead { font-size: 1.15rem; font-weight: 600; line-height: 1.4; }
 .index td .stmt { max-width: 38rem; display: block; }
+.aka { display: block; font-size: .9rem; margin-top: .2rem; }
 .index td .id { display: block; font-size: .85rem; color: var(--soft); margin-top: .2rem; }
 .wide .index { --margin: 3.2rem; --gap: 1.6rem; }
 .index td.when { width: 13rem; }

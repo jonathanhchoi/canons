@@ -29,7 +29,7 @@ const D = {
   meta: () => getJSON('data/meta.json'),
   canons: async () => {
     const a = await getJSON('data/canons.json');
-    if (!a.byId) { a.byId = new Map(a.map(c => [c.id, c])); for (const c of a) c._hay = norm(`${c.id} ${c.label}`); }
+    if (!a.byId) { a.byId = new Map(a.map(c => [c.id, c])); for (const c of a) { c._hay = norm(`${c.id} ${c.label}`); c._names = (CANON_NAMES[c.id] || []).map(n => ({ name: n.split('|')[0], hay: canonWords(tokens(n)).join(' ') })); } }
     return a;
   },
   canon: id => getJSON(`data/canon/${id}.json`),
@@ -61,6 +61,16 @@ const tokens = q => norm(q).split(' ').filter(Boolean);
 const matchAll = (hay, toks) => toks.every(t => hay.includes(t));             // anywhere, for searching passages
 // Every search word must begin a word in the text.
 const matchWords = (hay, toks) => { const h = ' ' + hay; return toks.every(t => h.includes(' ' + t)); };
+// A canon matches on its wording or on a common name (names.js). "Surplusage canon" and "rule of lenity" match without the generic words.
+const GENERIC = new Set(['canon', 'canons', 'rule', 'rules', 'doctrine', 'doctrines', 'principle', 'the', 'of', 'a', 'an']);
+const canonWords = toks => { const w = toks.filter(x => !GENERIC.has(x)); return w.length ? w : toks; };
+const matchCanon = (c, toks) => { const w = canonWords(toks); return matchWords(c._hay, w) || c._names.some(n => matchWords(n.hay, w)); };
+// The name that produced a match, when the canon's wording alone would not have.
+function alsoCalled(c, toks) {
+  const w = canonWords(toks);
+  if (!w.length || matchWords(c._hay, w)) return '';
+  return `<span class="aka">${t('canon.aka')} ${c._names.filter(n => matchWords(n.hay, w)).map(n => markWords(n.name, w)).join('; ')}</span>`;
+}
 const debounce = (fn, ms = 150) => { let h; return (...a) => { clearTimeout(h); h = setTimeout(() => fn(...a), ms); }; };
 const plural = (n, one, many = one + 's') => `${fmt(n)} ${n === 1 ? one : many}`;
 const NARROW = matchMedia('(max-width: 66rem)');
@@ -333,12 +343,12 @@ async function home(view) {
     if (q.length < 2 || !toks.length) { found.innerHTML = ''; return; }
     const [cs, js] = await Promise.all([D.cases(), D.justices()]);
     if (me !== run || !view.isConnected) return;
-    const k = canons.filter(c => matchWords(c._hay, toks)).sort((a, b) => b.n - a.n);
+    const k = canons.filter(c => matchCanon(c, toks)).sort((a, b) => b.n - a.n);
     const c = cs.cases.filter(x => matchWords(x._hay, toks)).sort((a, b) => b[4].length - a[4].length || (a[2] < b[2] ? 1 : -1));
     const j = js.filter(x => matchWords(x._hay, toks));
     const enc = encodeURIComponent(q);
     const group = (name, list, row, all) => (list.length ? `<h2>${name}</h2><ul>${list.slice(0, 5).map(row).join('')}${list.length > 5 && all ? `<li><a href="${all}">All ${fmt(list.length)} matching ${name.toLowerCase()}</a></li>` : ''}</ul>` : '');
-    found.innerHTML = group('Canons', k, x => `<li><a href="${canonHref(x.id)}">${markWords(x.label, toks)}</a><span class="soft">${plural(x.n, 'use')}</span></li>`, `#/canons?all=1&type=any&q=${enc}`)
+    found.innerHTML = group('Canons', k, x => `<li><span><a href="${canonHref(x.id)}">${markWords(x.label, canonWords(toks))}</a>${alsoCalled(x, toks)}</span><span class="soft">${plural(x.n, 'use')}</span></li>`, `#/canons?all=1&type=any&q=${enc}`)
       + group('Cases', c, x => `<li><span><a class="case-name" href="${caseHref(x[0])}">${markWords(x[1], toks)}</a> (${esc(x[2].slice(0, 4))})</span><span class="soft">${plural(x[4].length, 'canon')}</span></li>`, `#/cases?q=${enc}`)
       + group('Justices', j, x => `<li><a href="${justiceHref(x.name)}">${markWords(x.name, toks)}</a><span class="soft">${plural(x.n, 'use')}</span></li>`, `#/justices?q=${enc}`)
       || `<p>${t('home.search.none', { q: esc(q) })}</p>`;
@@ -386,12 +396,12 @@ async function canonsPage(view, params) {
   $type.value = st.type; $sort.value = st.sort;
   const render = () => {
     const toks = tokens(st.q);
-    let rows = canons.filter(c => (st.all || c.common) && (st.type === 'any' || (st.type ? c.type === st.type : c.type !== 'meta-canon')) && matchWords(c._hay, toks));
+    let rows = canons.filter(c => (st.all || c.common) && (st.type === 'any' || (st.type ? c.type === st.type : c.type !== 'meta-canon')) && matchCanon(c, toks));
     rows = sortRows(rows, st.sort, st.dir);
     $(view, '#count').textContent = plural(rows.length, 'canon');
     $(view, '#rows').innerHTML = rows.map(c => `<tr>
       <td class="n lead" data-l="Uses">${fmt(c.n)}</td>
-      <td class="main"><a class="stmt" href="${canonHref(c.id)}">${markWords(c.label, toks)}</a><span class="id">${c.id}</span></td>
+      <td class="main"><a class="stmt" href="${canonHref(c.id)}">${markWords(c.label, canonWords(toks))}</a>${alsoCalled(c, toks)}<span class="id">${c.id}</span></td>
       <td class="small">${KIND[c.type]}</td>
       <td class="n small" data-l="Cases">${fmt(c.cases)}</td>
       <td class="n small" data-l="First explicit use">${c.firstExplicit ?? '–'}</td>

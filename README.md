@@ -13,8 +13,9 @@ A static website for exploring the canon dataset behind Jonathan H. Choi & Nina 
 | Path | What it is |
 |---|---|
 | `build/build_site.py` | Writes everything under `docs/data/` and `docs/downloads/` from the article's dataset. |
-| `docs/index.html` | The page shell (hand-written, like the three files below). |
+| `docs/index.html` | The page shell (hand-written, like the four files below). |
 | `docs/assets/copy.js` | Every word on the site that is not data. Edit the text here; `{placeholders}` are filled in from `meta.json`. |
+| `docs/assets/names.js` | Common names of canons ("surplusage," "Chevron deference"), used only by the search. |
 | `docs/assets/app.js` | Pages, search and charts. |
 | `docs/assets/style.css` | The design. |
 | `docs/data/` | Generated JSON:<br>• `meta.json`, `canons.json`, `cases.json`, `justices.json`;<br>• `canon/CNxxxx.json`, the observations per canon;<br>• `case/NNN.json`, the observations per case;<br>• `detail/NNN.json`, the passage around each quotation, loaded on click. |
