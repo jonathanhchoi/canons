@@ -66,7 +66,7 @@ const COPY = {
   "cases.none": "No cases match.",
   "case.note": "When several opinions in a case discuss the same canon, the database usually keeps one. This page can miss a dissent’s answer to the majority, for example, so read the opinions themselves.",
   "justices.heading": "Justices",
-  "justices.intro": "The {nJustices} Justices whose opinions use at least one canon, ordered by first use.",
+  "justices.intro": "The {nJustices} Justices whose opinions use at least one canon, most recent first.",
   "justices.note": "Of the {observations} uses in the data, {unattributed} ({pct}) have no single author: {perCuriam} appear in per curiam opinions, {joint} in jointly written opinions, and {noAuthor} in opinions whose author we could not determine. See <a href=\"#/about\">About</a> for how we assigned authors.",
   "justice.types.heading": "Canon types",
   "justice.kinds.heading": "Opinion types",

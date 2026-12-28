@@ -479,7 +479,7 @@ async function canonPage(view, params, id) {
         <select id="ouse" aria-label="Treatment"><option value="">Any treatment</option>${USAGE_ORDER.filter(k => used[k]).map(k => `<option value="${k}">${useLabel(k)}</option>`).join('')}</select>
         <label>From <input type="number" id="ofrom" placeholder="${c.first}" aria-label="From year"></label>
         <label>to <input type="number" id="oto" placeholder="${c.last}" aria-label="To year"></label>
-        <select id="osort" aria-label="Order"><option value="old">Oldest first</option><option value="new">Newest first</option></select>
+        <select id="osort" aria-label="Order"><option value="new">Newest first</option><option value="old">Oldest first</option></select>
       </div></details>
       <p class="count" id="ocount" aria-live="polite" style="margin-bottom:0"></p>`}</div>
     ${few ? '' : `<details class="side" ${NARROW.matches ? '' : 'open'}><summary>${t('canon.figures')}</summary>${breakdown(t('canon.treatment.heading'), useEntries, c.n, t('canon.treatment.note'))
@@ -496,7 +496,7 @@ async function canonPage(view, params, id) {
   });
 
   // passages
-  const f = { q: '', ei: '', opt: '', usage: '', from: null, to: null, sort: 'old', page: 1 };
+  const f = { q: '', ei: '', opt: '', usage: '', from: null, to: null, sort: 'new', page: 1 };
   const list = $(view, '#olist');
   wireContext(list);
   const renderObs = () => {
@@ -504,7 +504,7 @@ async function canonPage(view, params, id) {
     let rows = obs.filter(o => (!f.ei || o.ei === f.ei) && (!f.opt || o.opt === f.opt) && (!f.usage || o.usage === f.usage)
       && (f.from == null || +(o.date || '').slice(0, 4) >= f.from) && (f.to == null || +(o.date || '').slice(0, 4) <= f.to)
       && matchAll(o._hay, toks));
-    if (f.sort === 'new') rows = rows.slice().reverse();
+    if (f.sort === 'new') rows = rows.slice().reverse();   // the data file runs oldest to newest
     f.page = Math.min(f.page, Math.max(1, Math.ceil(rows.length / PAGE_SIZE)));
     const count = $(view, '#ocount');
     if (count) {
@@ -627,6 +627,7 @@ async function casePage(view, params, slug) {
 async function justicesPage(view, params) {
   document.title = 'Justices · Canons and the Court';
   const [js, canons, meta] = await Promise.all([D.justices(), D.canons(), D.meta()]);
+  const newestFirst = js.slice().sort((a, b) => b.first - a.first || b.last - a.last);
   const T = meta.totals, un = T.observations - T.attributedToJustice;
   view.innerHTML = `
   <section class="row head"><div class="hang"></div><div class="wide">
@@ -641,7 +642,7 @@ async function justicesPage(view, params) {
   <p class="note" style="margin-top:1.4rem">${t('justices.note', { unattributed: fmt(un), pct: pct(un, T.observations), perCuriam: fmt(T.unattributed.perCuriam), joint: fmt(T.unattributed.other), noAuthor: fmt(T.unattributed.noAuthor) })}</p>`;
   const render = q => {
     const toks = tokens(q);
-    $(view, '#jrows').innerHTML = js.filter(j => matchWords(j._hay, toks)).map(j => {
+    $(view, '#jrows').innerHTML = newestFirst.filter(j => matchWords(j._hay, toks)).map(j => {
       const top = j.top.map(([id]) => canons.byId.get(id)).find(c => c && c.type !== 'meta-canon');
       return `<tr><td class="n small">${j.first === j.last ? j.first : `${j.first}–${j.last}`}</td>
         <td class="main" style="font-weight:600"><a href="${justiceHref(j.name)}">${esc(j.name)}</a></td>
