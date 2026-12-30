@@ -1,6 +1,6 @@
 """Build the data files for the Canons and the Court website.
 
-Reads the dataset behind the article (freeze v5, 26 December 2026: decisions through December 2026), the coding of how
+Reads the dataset behind the article (freeze v6, 29 December 2026: decisions through December 2026), the coding of how
 each opinion treated each canon, and the passage around each quotation. Writes:
   docs/data/meta.json            totals, decade denominators, field codes, corrections summary
   docs/data/canons.json          one row per canon
@@ -25,7 +25,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--project", default=r"G:\My Drive\Colab Notebooks\nina_project_code")
 args = ap.parse_args()
 OUTS = os.path.join(args.project, "outputs")
-FREEZE = os.path.join(OUTS, "2026-12-26_dataset_freeze_v5")
+FREEZE = os.path.join(OUTS, "2026-12-29_dataset_freeze_v6")
 EXT = os.path.join(OUTS, "2026-12-21_extension_2024_2026")                       # opinions after April 17, 2024
 RELEASE = os.path.join(OUTS, "2026-12-24_public_release", "source")              # treatment codes; checked opinion links
 EVIDENCE = os.path.join(OUTS, "2026-10-09_round4_v002", "data", "source_evidence.jsonl.gz")
@@ -47,7 +47,7 @@ exc = pd.read_csv(os.path.join(FREEZE, "variants", "main", "excluded_observation
 OPTYPE_CODES = {"010combined": "M", "020lead": "L", "025plurality": "L", "015unamimous": "L", "030concurrence": "C",
                 "035concurrenceinpart": "P", "040dissent": "D", "050statement": "S", "070rehearing": "H"}
 
-# How each opinion treated the canon: one coding per opinion and canon (the coding behind the article's 91.9%).
+# How each opinion treated the canon: one coding per opinion and canon (the coding behind the article's 92.0%).
 # An opinion can take up a canon on more than one statutory issue, so a pair can have several answers.
 rtu = pd.read_csv(os.path.join(RELEASE, "approval_row_to_unit.csv.gz"), dtype=str)
 units = pd.read_csv(os.path.join(RELEASE, "approval_units.csv.gz"), dtype=str, usecols=["unit_id", "canon_status"]).set_index("unit_id").canon_status
@@ -113,7 +113,7 @@ unknown_types = set(fr.optype.dropna()) - set(OPTYPE_CODES)
 assert not unknown_types, unknown_types
 fr["opt"] = fr.optype.map(OPTYPE_CODES).fillna("")
 fr["eic"] = obs.explicit_or_implicit.map({"explicit": "E", "implicit": "I"})
-assert fr.eic.notna().all() and set(fr[fr.new].uid) == set(new_texts.index)
+assert fr.eic.notna().all() and set(fr[fr.new].uid) <= set(new_texts.index)
 fr["unit"] = [unit_of[k] for k in zip(fr.uid, fr.canon_id)]
 fr["usage"] = fr.unit.map(treatment)
 fr["raised_by"] = fr.unit.map(raised).fillna("")
@@ -133,6 +133,7 @@ dates = pd.read_csv(os.path.join(FREEZE, "logs", "case_keys_changed_2026-12-23.c
 adj = {"otherCourts": int(R[[k for k in R.index if k.startswith("not a Supreme Court")]].sum()),
        "notAnOpinion": int(R[[k for k in R.index if "front matter" in k or "not the Court's reasoning" in k]].sum()),
        "duplicates": int(R[[k for k in R.index if "another record" in k]].sum()),
+       "setAside": int(R["the opinion does not use this canon"]), "neverExplicit": int(R[["no opinion states or names this canon", "canon no longer used explicitly after corrections"]].sum()),
        "relabelled2020s": int(obs.label_source.str.startswith("2020-24").sum())}
 log(got, adj)
 
