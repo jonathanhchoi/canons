@@ -1,6 +1,6 @@
 """Build the data files for the Canons and the Court website.
 
-Reads the dataset behind the article (freeze v6, 29 December 2026: decisions through December 2026), the coding of how
+Reads the dataset behind the article (freeze v7, 30 December 2026: decisions through December 2026), the coding of how
 each opinion treated each canon, and the passage around each quotation. Writes:
   docs/data/meta.json            totals, decade denominators, field codes, corrections summary
   docs/data/canons.json          one row per canon
@@ -25,7 +25,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--project", default=r"G:\My Drive\Colab Notebooks\nina_project_code")
 args = ap.parse_args()
 OUTS = os.path.join(args.project, "outputs")
-FREEZE = os.path.join(OUTS, "2026-12-29_dataset_freeze_v6")
+FREEZE = os.path.join(OUTS, "2026-12-30_dataset_freeze_v7")
 EXT = os.path.join(OUTS, "2026-12-21_extension_2024_2026")                       # opinions after April 17, 2024
 RELEASE = os.path.join(OUTS, "2026-12-24_public_release", "source")              # treatment codes; checked opinion links
 EVIDENCE = os.path.join(OUTS, "2026-10-09_round4_v002", "data", "source_evidence.jsonl.gz")
@@ -133,7 +133,7 @@ dates = pd.read_csv(os.path.join(FREEZE, "logs", "case_keys_changed_2026-12-23.c
 adj = {"otherCourts": int(R[[k for k in R.index if k.startswith("not a Supreme Court")]].sum()),
        "notAnOpinion": int(R[[k for k in R.index if "front matter" in k or "not the Court's reasoning" in k]].sum()),
        "duplicates": int(R[[k for k in R.index if "another record" in k]].sum()),
-       "setAside": int(R["the opinion does not use this canon"]), "neverExplicit": int(R[["no opinion states or names this canon", "canon no longer used explicitly after corrections"]].sum()),
+       "setAside": int(R[["the opinion does not use this canon", "the opinion does not clearly use this meta-canon"]].sum()), "neverExplicit": int(R[["no opinion states or names this canon", "canon no longer used explicitly after corrections"]].sum()),
        "relabelled2020s": int(obs.label_source.str.startswith("2020-24").sum())}
 log(got, adj)
 

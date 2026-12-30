@@ -27,7 +27,7 @@ The site shows the dataset analyzed in the article: Supreme Court decisions thro
 
 | Folder | What it supplies |
 |---|---|
-| `2026-12-29_dataset_freeze_v6` | The observations, the removed rows and why each was removed, and the Table 4 totals. |
+| `2026-12-30_dataset_freeze_v7` | The observations, the removed rows and why each was removed, and the Table 4 totals. |
 | `2026-12-21_extension_2024_2026` | The text of the opinions after April 17, 2024, from the Supreme Court's website. |
 | `2026-10-09_round4_v002` | The passage around each quotation, for earlier opinions. |
 | `2026-12-24_public_release` | How each opinion treated each canon, and the checked links to the Court's PDFs (`code/check_opinion_links.py`). |
